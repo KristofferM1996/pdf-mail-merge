@@ -4,6 +4,10 @@ A Python program that makes one email draft per employee, with the notice for th
 
 **Everything here is made up:** the companies, the people and the notices.
 
+![One draft with the right notice attached, and the report for the whole list](docs/draft-and-report.png)
+
+*The contents of one draft, and the report from the example list. This is not a picture of an email program.*
+
 ## The problem
 
 Several companies each have their own PDF notice, and every employee must get the one for their company. Attaching the files by hand is slow. The worst mistake is not a missing email, but a notice that goes to people in the wrong company.
