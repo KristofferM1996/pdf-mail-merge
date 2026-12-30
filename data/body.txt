@@ -1,0 +1,5 @@
+Hello {name},
+
+Here is the notice to employees at {company}. You will find it in the attached PDF.
+
+This is an example. All names and companies are made up.

@@ -1,0 +1,13 @@
+name,email,company_no,company
+Nora Eksempel,nora@example.com,2001,Fjordbris AS
+Emil Testmann,emil@example.com,2001,Fjordbris AS
+Ingrid Prøve,ingrid@example.com,2001,Fjordbris AS
+Jonas Demodal,jonas@example.com,2002,Nordlys Verksted AS
+Sara Fiktiv,sara@example.com,2002,Nordlys Verksted AS
+Oskar Mønster,oskar.example.com,2002,Nordlys Verksted AS
+Maja Eksempel,maja@example.com,2003,Solsiden Drift AS
+Filip Testmann,filip@example.com,2004,Bølgen Kafé AS
+Thea Demodal,thea@example.com,2005,Furua Bygg AS
+Lukas Prøve,lukas@example.com,2001,Fjordbris AS
+Lukas Prøve,lukas@example.com,2002,Nordlys Verksted AS
+Ada Fiktiv,,2001,Fjordbris AS
