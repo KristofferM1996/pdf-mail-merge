@@ -33,6 +33,12 @@ if __name__ == "__main__":
     folder = Path(__file__).parent / "notices"
     make_notice(folder / "2001 notice.pdf", "2001", "Fjordbris AS")
     make_notice(folder / "2002 notice.pdf", "2002", "Nordlys Verksted AS")
+    make_notice(folder / "2003 notice.pdf", "2003", "Solsiden Drift AS")
+    make_notice(folder / "2004 notice.pdf", "2004", "Bølgen Kafé AS")
+
+    folder = Path(__file__).parent / "notices-with-mistakes"
+    make_notice(folder / "2001 notice.pdf", "2001", "Fjordbris AS")
+    make_notice(folder / "2002 notice.pdf", "2002", "Nordlys Verksted AS")
     make_notice(folder / "2003 notice.pdf", "2001", "Fjordbris AS")  # wrong contents, on purpose
     make_notice(folder / "2004 notice.pdf", "2004", "Bølgen Kafé AS")
     make_notice(folder / "2004 notice (1).pdf", "2004", "Bølgen Kafé AS")  # downloaded twice, on purpose

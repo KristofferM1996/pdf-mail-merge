@@ -38,14 +38,22 @@ python -m pip install -r requirements.txt
 python -m notices data/recipients.csv data/notices
 ```
 
-The example list has 12 rows, and some of them contain a mistake on purpose:
+The example list has 12 rows. Eleven become drafts, and one is left for a person because the company has no notice:
 
 ```
-    5  draft
-    7  needs review
+   11  draft
+    1  needs review
 ```
 
-The drafts are `.eml` files in a new folder under `output/`. The report in the same folder gives the reason for each row that needs review:
+The drafts are `.eml` files in a new folder under `output/`, together with a report.
+
+### See what it stops
+
+A second list has mistakes on purpose, to show what the program refuses to attach:
+
+```
+python -m notices data/recipients-with-mistakes.csv data/notices-with-mistakes
+```
 
 | Line | Reason |
 |---|---|
@@ -78,7 +86,7 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 16 tests. They read the drafts back and check that each person has the right file.
+There are 17 tests. They read the drafts back and check that each person has the right file.
 
 ## Limits
 

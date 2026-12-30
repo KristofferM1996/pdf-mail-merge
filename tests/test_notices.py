@@ -23,8 +23,12 @@ def folder(tmp_path):
     return tmp_path
 
 
-def run_example(output):
-    files = [str(DATA / "recipients.csv"), str(DATA / "notices")]
+GOOD = ("recipients.csv", "notices")
+MISTAKES = ("recipients-with-mistakes.csv", "notices-with-mistakes")
+
+
+def run_example(output, example):
+    files = [str(DATA / name) for name in example]
     main([*files, "--body", str(DATA / "body.txt"), "--output", str(output)])
     return next(output.iterdir())
 
@@ -77,12 +81,12 @@ def test_a_list_without_a_required_column_is_refused(tmp_path):
 
 
 def test_example_drafts_have_the_right_person_and_the_right_file(tmp_path):
-    drafts = read_drafts(run_example(tmp_path))
+    drafts = read_drafts(run_example(tmp_path, MISTAKES))
     files = {}
     for draft in drafts:
         [attachment] = draft.iter_attachments()
         files[draft["To"]] = attachment.get_filename()
-        assert attachment.get_content() == (DATA / "notices" / attachment.get_filename()).read_bytes()
+        assert attachment.get_content() == (DATA / MISTAKES[1] / attachment.get_filename()).read_bytes()
         assert draft["X-Unsent"] == "1"
     assert files == {
         "nora@example.com": "2001 notice.pdf", "emil@example.com": "2001 notice.pdf",
@@ -92,8 +96,15 @@ def test_example_drafts_have_the_right_person_and_the_right_file(tmp_path):
     assert "Hello Ingrid Prøve," in drafts[2].get_body().get_content()
 
 
+def test_the_ordinary_example_leaves_one_row_for_a_person(tmp_path):
+    output = run_example(tmp_path, GOOD)
+    rows = list(csv.DictReader((output / "report.csv").read_text(encoding="utf-8-sig").splitlines()))
+    assert [row["line"] for row in rows if row["status"] != "draft"] == ["13"]
+    assert len(read_drafts(output)) == 11
+
+
 def test_example_report_explains_every_row_without_names(tmp_path):
-    text = (run_example(tmp_path) / "report.csv").read_text(encoding="utf-8-sig")
+    text = (run_example(tmp_path, MISTAKES) / "report.csv").read_text(encoding="utf-8-sig")
     rows = list(csv.DictReader(text.splitlines()))
     assert {row["line"]: row["reason"] for row in rows if row["status"] == "needs review"} == {
         "7": "the email address is not valid", "8": "the notice does not name the company",
@@ -105,5 +116,5 @@ def test_example_report_explains_every_row_without_names(tmp_path):
 
 
 def test_notices_nobody_gets_are_listed(tmp_path, capsys):
-    run_example(tmp_path)
+    run_example(tmp_path, MISTAKES)
     assert "Not used: 2006 notice.pdf" in capsys.readouterr().out
