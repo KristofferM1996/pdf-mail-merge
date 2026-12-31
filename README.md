@@ -1,5 +1,7 @@
 # PDF Mail Merge
 
+[![Tests](https://github.com/KristofferM1996/pdf-mail-merge/actions/workflows/tests.yml/badge.svg)](https://github.com/KristofferM1996/pdf-mail-merge/actions/workflows/tests.yml)
+
 A Python program that makes one email draft per employee, with the notice for the right company attached. It never sends anything. A person looks at the drafts and sends them.
 
 **Everything here is made up:** the companies, the people and the notices.
