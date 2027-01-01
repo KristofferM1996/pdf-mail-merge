@@ -10,6 +10,18 @@ A Python program that makes one email draft per employee, with the notice for th
 
 *The contents of one draft, and the report from the example list. This is not a picture of an email program.*
 
+## [Make 1,000 drafts in your browser](https://kristofferm1996.github.io/pdf-mail-merge/)
+
+Press the button and watch the clock. Then swap two PDFs, and see that nobody gets the wrong one. It is the real Python code, running in the browser.
+
+| 1,000 people in 20 companies | Time |
+|---|---|
+| By hand, if one email takes 30 seconds | 8 hours 20 minutes |
+| The program, PDFs of 201 kB | 5.7 seconds |
+| **The program, the small example PDFs** | **1.5 seconds** |
+
+The times for the program were measured on my own PC, and include starting Python. Afterwards, all 1,000 drafts were opened again to check that the PDF names the person's company. The 30 seconds are an assumption.
+
 ## The problem
 
 Several companies each have their own PDF notice, and every employee must get the one for their company. Attaching the files by hand is slow. The worst mistake is not a missing email, but a notice that goes to people in the wrong company.
@@ -45,6 +57,12 @@ The example list has 12 rows. Eleven become drafts, and one is left for a person
 ```
    11  draft
     1  needs review
+```
+
+To run the 1,000 people yourself:
+
+```
+python -m notices data/recipients-1000.csv data/notices-1000
 ```
 
 The drafts are `.eml` files in a new folder under `output/`, together with a report.
@@ -88,10 +106,11 @@ python -m ruff check .
 python -m pytest
 ```
 
-There are 17 tests. They read the drafts back and check that each person has the right file.
+There are 23 tests. They read the drafts back and check that each person has the right file, also for the list of 1,000 people.
 
 ## Limits
 
+- Making the drafts is fast, but a person still has to look at them and send them. `scripts/time_big_list.py` repeats the measurement.
 - A scanned PDF without text cannot be checked, so it goes to review.
 - The drafts are marked so that classic Outlook on Windows should open them as unsent. The tests read the files, but opening them in Outlook has not been tested.
 - It cannot tell whether the notice itself is correct or up to date.

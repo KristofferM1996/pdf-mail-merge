@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Mail Merge: 1,000 emails, each with the right PDF</title>
+<meta name="description" content="Make 1,000 email drafts in your own browser, each with the PDF for the right company. Then mix up the files, and see what the program stops.">
+<meta property="og:title" content="1,000 emails, each with the right PDF">
+<meta property="og:description" content="Make 1,000 email drafts in your own browser. Then mix up the files, and see what the program stops.">
+<meta property="og:image" content="https://kristofferm1996.github.io/pdf-mail-merge/preview.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>1,000 emails, each with the right PDF.</h1>
+    <p>20 companies have one notice each, and every employee must get the one from their own company. The program makes a draft for each person, and looks inside the PDF before it attaches it.</p>
+  </div>
+  <a href="https://github.com/KristofferM1996/pdf-mail-merge">See the code on GitHub</a>
+</header>
+<main>
+  <section id="work" aria-labelledby="status">
+    <div class="top">
+      <div class="times"><p id="clock" aria-hidden="true">0.0 s</p><p>By hand: <strong id="by-hand">8 hours 20 min</strong></p></div>
+      <div>
+        <h2 id="status" aria-live="polite">Starting Python in your browser</h2>
+        <p id="detail">This takes a few seconds the first time.</p>
+      </div>
+      <button id="run" disabled>Make 1,000 drafts</button>
+    </div>
+    <fieldset id="tricks">
+      <legend>Make a mistake first</legend>
+      <label><input type="checkbox" value="swap"><span>Swap two PDFs</span></label>
+      <label><input type="checkbox" value="delete"><span>Delete a PDF</span></label>
+      <label><input type="checkbox" value="twice"><span>Save a PDF twice</span></label>
+      <label><input type="checkbox" value="address"><span>Misspell an address</span></label>
+    </fieldset>
+    <p id="key"><span><i></i>waiting</span><span><i class="made"></i>draft with the right PDF</span><span><i class="stop"></i>stopped, for a person to check</span></p>
+    <ul id="companies"></ul>
+  </section>
+  <aside id="draft" aria-labelledby="draft-title">
+    <div class="draft-top"><h2 id="draft-title">Open a draft</h2><div><button id="previous" disabled aria-label="Previous person">‹</button><button id="next" disabled aria-label="Next person">›</button></div></div>
+    <div id="letter"><p class="empty">When the drafts are made, choose a company or an envelope to see what the person gets.</p></div>
+  </aside>
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">The same 1,000 emails by hand</h2>
+    <div id="bars"></div>
+    <label for="pace">If one email takes <output id="pace-text">30 seconds</output> by hand<input id="pace" type="range" min="10" max="120" step="5" value="30"></label>
+  </section>
+</main>
+<footer>
+  <p><strong>This is the real program.</strong> The Python code from GitHub runs in your browser, and makes 1,000 real email files there. Nothing is sent or uploaded, and the files are gone when you close the page. Afterwards, the page opens every file again and checks the company inside the PDF.</p>
+  <p><strong>The times.</strong> <span id="measured"></span> The time by hand assumes 30 seconds per email. That is not measured, so you can change it.</p>
+  <p>The companies, the people and the notices are made up. <a href="https://github.com/KristofferM1996/pdf-mail-merge#where-it-comes-from">See where the idea comes from</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
