@@ -2,13 +2,11 @@
 
 [![Tests](https://github.com/KristofferM1996/pdf-mail-merge/actions/workflows/tests.yml/badge.svg)](https://github.com/KristofferM1996/pdf-mail-merge/actions/workflows/tests.yml)
 
-A Python program that makes one email draft per employee, with the notice for the right company attached. It never sends anything. A person looks at the drafts and sends them.
+**Makes one email draft per employee, with the PDF notice for the right company attached. 1,000 drafts take about two seconds.**
+
+It never sends anything. A person looks at the drafts and sends them.
 
 **Everything here is made up:** the companies, the people and the notices.
-
-![One draft with the right notice attached, and the report for the whole list](docs/draft-and-report.png)
-
-*The contents of one draft, and the report from the example list. This is not a picture of an email program.*
 
 ## [Make 1,000 drafts in your browser](https://kristofferm1996.github.io/pdf-mail-merge/)
 
@@ -21,6 +19,12 @@ Press the button and watch the clock. Then swap two PDFs, and see that nobody ge
 | **The program, the small example PDFs** | **1.5 seconds** |
 
 The times for the program were measured on my own PC, and include starting Python. Afterwards, all 1,000 drafts were opened again to check that the PDF names the person's company. The 30 seconds are an assumption.
+
+![One draft with the right notice attached, and the report for the whole list](docs/draft-and-report.png)
+
+*The contents of one draft, and the report from the example list. This is not a picture of an email program.*
+
+`Python` · `PDF` · `email (.eml)` · `pytest` · `GitHub Actions`
 
 ## The problem
 
