@@ -120,4 +120,4 @@ There are 23 tests. They read the drafts back and check that each person has the
 - It cannot tell whether the notice itself is correct or up to date.
 - For regular use, a system that sends the notices directly would be better.
 
-The code was written with AI coding agents.
+The code was written with AI coding agents. [MIT licence](LICENSE).
