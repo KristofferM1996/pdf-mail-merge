@@ -10,14 +10,15 @@ from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
-from notices.check import check_all, read_list
+import notices
+from notices.check import Notices, check_all, compare, read_list, read_notice
 from notices.drafts import write_draft
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 sys.path.insert(0, str(DATA))
-from make_notices import make_notice  # noqa: E402
+from make_notices import make_notice, make_pdf  # noqa: E402
 
 SUBJECT = "Notice to employees"
 
@@ -33,8 +34,9 @@ class Run:
         shutil.copy(DATA / "recipients-1000.csv", self.list)
         for trick in tricks:
             getattr(self, f"_{trick}")()
-        self.body = (DATA / "body.txt").read_text(encoding="utf-8")
+        self.body = Path(notices.__file__).with_name("body.txt").read_text(encoding="utf-8")
         self.checked = None
+        self.paths = {}
 
     # The mistakes a visitor can make. They change the files, never the program.
     def _swap(self):
@@ -56,21 +58,32 @@ class Run:
         with self.list.open("w", encoding="utf-8", newline="") as file:
             csv.writer(file, lineterminator="\n").writerows(rows)
 
+    def _mention(self):
+        # A notice for another company, which also has the right name and number in it.
+        lines = ["Notice to employees", "Company: Bølgen Kafé AS", "Company number: 3004"]
+        make_pdf(self.notices / "3010 notice.pdf", [*lines, "Sister company: Elvebredden Hotell AS (3010)"])
+
+    def _lock(self):
+        path = self.notices / "3003 notice.pdf"
+        writer = PdfWriter(clone_from=path)
+        writer.encrypt("secret", algorithm="RC4-128")
+        writer.write(path)
+
     def check(self):
-        self.checked = check_all(read_list(self.list), self.notices)
+        self.checked = check_all(read_list(self.list), Notices(self.notices))
         return json.dumps([[r.company_no, reason] for r, _, reason in self.checked])
 
     def make(self, start, stop):
-        for recipient, notice, _ in self.checked[start:stop]:
+        for place, (recipient, notice, _) in enumerate(self.checked[start:stop], start):
             if notice:
-                write_draft(recipient, notice, SUBJECT, self.body, self.drafts)
+                self.paths[place] = write_draft(recipient, notice, SUBJECT, self.body, self.drafts)
 
     def read(self, place):
         """Everything the page shows about a draft is read from the finished file."""
         recipient, notice, reason = self.checked[place]
         if not notice:
             return json.dumps({"to": recipient.email, "company": recipient.company, "reason": reason})
-        draft = self._open(recipient)
+        draft = self._open(place)
         [attachment] = draft.iter_attachments()
         return json.dumps(
             {
@@ -79,38 +92,35 @@ class Run:
                 "subject": draft["Subject"],
                 "body": draft.get_body().get_content(),
                 "file": attachment.get_filename(),
+                "draft": self.paths[place].name,
                 "notice": PdfReader(io.BytesIO(attachment.get_content())).pages[0].extract_text().splitlines(),
             }
         )
 
     def count_right(self):
-        """Opens every draft, and counts those where the PDF names the person's company."""
-        texts = {}
+        """Opens every draft, and counts those where the PDF is for the person's company."""
+        contents = {}
         right = 0
-        for recipient, notice, _ in self.checked:
-            if notice:
-                [attachment] = self._open(recipient).iter_attachments()
-                data = attachment.get_content()
-                if data not in texts:
-                    texts[data] = PdfReader(io.BytesIO(data)).pages[0].extract_text()
-                right += recipient.company in texts[data] and recipient.company_no in texts[data]
+        for place in self.paths:
+            recipient = self.checked[place][0]
+            data = self.pdf(place)
+            if data not in contents:
+                contents[data] = read_notice(data)
+            right += not compare(contents[data], recipient.company_no, recipient.company)
         return right
 
     def eml(self, place):
-        return self._path(self.checked[place][0]).read_bytes()
+        return self.paths[place].read_bytes()
 
     def pdf(self, place):
-        [attachment] = self._open(self.checked[place][0]).iter_attachments()
+        [attachment] = self._open(place).iter_attachments()
         return attachment.get_content()
 
     def close(self):
         shutil.rmtree(self.folder)
 
-    def _path(self, recipient):
-        return self.drafts / f"line-{recipient.line:04}.eml"
-
-    def _open(self, recipient):
-        return BytesParser(policy=policy.default).parsebytes(self._path(recipient).read_bytes())
+    def _open(self, place):
+        return BytesParser(policy=policy.default).parsebytes(self.eml(place))
 
 
 def companies():

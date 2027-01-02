@@ -1,3 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-mail-merge"
+version = "1.1.0"
+description = "Makes one email draft per employee, with the PDF notice for the right company"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["dependencies"]
+
+[project.scripts]
+notices = "notices.__main__:main"
+
+[tool.setuptools]
+packages = ["notices"]
+
+[tool.setuptools.package-data]
+notices = ["body.txt"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

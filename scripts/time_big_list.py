@@ -1,7 +1,6 @@
 """Times the program on 1000 people, reads every draft back, and saves the times for the web page."""
 
 import csv
-import io
 import json
 import os
 import platform
@@ -16,9 +15,12 @@ from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
-from pypdf import PdfReader, PdfWriter
+from pypdf import PdfWriter
 
-ROOT = Path(__file__).parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from notices.check import compare, read_notice  # noqa: E402
+
 LIST = ROOT / "data" / "recipients-1000.csv"
 NOTICES = ROOT / "data" / "notices-1000"
 
@@ -42,17 +44,18 @@ def run(notices, output):
 
 def check(output):
     """Opens every draft, and looks for the person's company inside the PDF that is attached."""
-    companies = {row["email"]: row for row in csv.DictReader(LIST.open(encoding="utf-8", newline=""))}
-    texts = {}
+    with LIST.open(encoding="utf-8", newline="") as file:
+        companies = {row["email"]: row for row in csv.DictReader(file)}
+    contents = {}
     drafts = list(output.glob("*/*.eml"))
     for path in drafts:
         draft = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
         [attachment] = draft.iter_attachments()
         data = attachment.get_content()
-        if data not in texts:
-            texts[data] = PdfReader(io.BytesIO(data)).pages[0].extract_text()
+        if data not in contents:
+            contents[data] = read_notice(data)
         person = companies.pop(draft["To"])
-        assert person["company"] in texts[data] and person["company_no"] in texts[data], path
+        assert not compare(contents[data], person["company_no"], person["company"]), path
     assert len(drafts) == 1000 and not companies
 
 
