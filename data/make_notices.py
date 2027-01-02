@@ -4,7 +4,9 @@ from pathlib import Path
 
 
 def make_pdf(path, lines):
-    text = "".join(f"({line}) Tj T* " for line in lines)
+    # These three characters have a meaning in a PDF, so they get a backslash in front.
+    safe = [line.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)") for line in lines]
+    text = "".join(f"({line}) Tj T* " for line in safe)
     content = f"BT /F1 14 Tf 24 TL 72 760 Td {text}ET".encode("cp1252")
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
@@ -31,12 +33,14 @@ def make_notice(path, company_no, company):
 
 if __name__ == "__main__":
     folder = Path(__file__).parent / "notices"
+    folder.mkdir(exist_ok=True)
     make_notice(folder / "2001 notice.pdf", "2001", "Fjordbris AS")
     make_notice(folder / "2002 notice.pdf", "2002", "Nordlys Verksted AS")
     make_notice(folder / "2003 notice.pdf", "2003", "Solsiden Drift AS")
     make_notice(folder / "2004 notice.pdf", "2004", "Bølgen Kafé AS")
 
     folder = Path(__file__).parent / "notices-with-mistakes"
+    folder.mkdir(exist_ok=True)
     make_notice(folder / "2001 notice.pdf", "2001", "Fjordbris AS")
     make_notice(folder / "2002 notice.pdf", "2002", "Nordlys Verksted AS")
     make_notice(folder / "2003 notice.pdf", "2001", "Fjordbris AS")  # wrong contents, on purpose

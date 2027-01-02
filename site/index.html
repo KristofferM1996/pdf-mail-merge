@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDF Mail Merge: 1,000 emails, each with the right PDF</title>
 <meta name="description" content="Make 1,000 email drafts in your own browser, each with the PDF for the right company. Then mix up the files, and see what the program stops.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kristofferm1996.github.io/pdf-mail-merge/">
 <meta property="og:title" content="1,000 emails, each with the right PDF">
 <meta property="og:description" content="Make 1,000 email drafts in your own browser. Then mix up the files, and see what the program stops.">
 <meta property="og:image" content="https://kristofferm1996.github.io/pdf-mail-merge/preview.png">
@@ -23,8 +25,8 @@
   <section id="work" aria-labelledby="status">
     <div class="top">
       <div class="times"><p id="clock" aria-hidden="true">0.0 s</p><p>By hand: <strong id="by-hand">8 hours 20 min</strong></p></div>
-      <div>
-        <h2 id="status" aria-live="polite">Starting Python in your browser</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="status">Starting Python in your browser</h2>
         <p id="detail">This takes a few seconds the first time.</p>
       </div>
       <button id="run" disabled>Make 1,000 drafts</button>
@@ -35,6 +37,8 @@
       <label><input type="checkbox" value="delete"><span>Delete a PDF</span></label>
       <label><input type="checkbox" value="twice"><span>Save a PDF twice</span></label>
       <label><input type="checkbox" value="address"><span>Misspell an address</span></label>
+      <label><input type="checkbox" value="mention"><span>Use another company’s PDF</span></label>
+      <label><input type="checkbox" value="lock"><span>Lock a PDF</span></label>
     </fieldset>
     <p id="key"><span><i></i>waiting</span><span><i class="made"></i>draft with the right PDF</span><span><i class="stop"></i>stopped, for a person to check</span></p>
     <ul id="companies"></ul>

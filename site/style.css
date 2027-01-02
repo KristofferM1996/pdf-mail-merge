@@ -27,6 +27,7 @@ i.made{background:#2f74bd!important}i.stop{background:var(--amber)!important}
 #companies{list-style:none;padding:0;margin:0}
 #companies li{display:grid;grid-template-columns:172px minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid #edf1f5;min-height:27px}
 #companies button{border:0;background:none;padding:2px 0;text-align:left;color:inherit;font-size:14.5px;min-height:26px}
+#companies li.chosen button{color:var(--blue);font-weight:700}
 #companies button:not(:disabled):hover{color:var(--blue);text-decoration:underline}
 .mail{display:flex;flex-wrap:wrap;gap:3px 1.5px;cursor:default}.mail i{flex:0 0 4px;width:4px;height:13px}
 .ready .mail{cursor:pointer}.mail i.open{outline:2px solid var(--ink);outline-offset:1px}
@@ -38,7 +39,7 @@ dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-s
 .text{white-space:pre-line;border-top:1px solid var(--line);padding-top:10px;font-size:15px;margin:0 0 12px}
 .pdf{border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 7px #18223518;padding:16px 18px;min-height:150px;background:#fdfdfb}
 .pdf p{margin:0;font-size:15px}.pdf p:first-child{font-weight:700;font-size:17px;margin-bottom:6px}.pdf .name{color:var(--red);font-weight:600}
-.file{font-size:14px;font-weight:600;margin:0 0 6px}.links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:8px;font-size:15px}.links a{padding:8px 0}
+.file{font-size:14px;font-weight:600;margin:0 0 6px}.links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:8px;font-size:15px}.links button{padding:8px 0;border:0;background:none;color:var(--blue);text-decoration:underline}
 .stopped{border-left:4px solid var(--amber);padding:2px 0 2px 12px;margin:12px 0}
 #compare{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px 40px}#compare h2{grid-column:1/-1}
 #bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;font-size:15px}
@@ -46,5 +47,5 @@ dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-s
 #compare label{font-size:15px;font-weight:600}#pace{display:block;width:100%;height:44px;accent-color:var(--blue);margin:0}
 footer{padding-block:28px 50px;color:#35425a;font-size:15px}footer p{max-width:760px;margin:0 0 10px}
 @media(max-width:1000px){main{grid-template-columns:1fr}#draft{position:static}#compare{grid-template-columns:1fr}}
-@media(max-width:620px){header,footer{padding-inline:20px}main{padding-inline:12px}header{display:block}header a{display:inline-block;padding:8px 0}section,aside{padding:18px 16px}.top>.times{flex:1}.top #clock{font-size:44px}.top>div:not(.times){order:3;flex-basis:100%}#run{padding:0 16px}#tricks label{flex:1 1 45%}#tricks span{height:100%}
+@media(max-width:620px){header,footer{padding-inline:20px}main{padding-inline:12px}header{display:block}header a{display:inline-block;padding:8px 0}section,aside{padding:18px 16px}.top>.times{flex:1}.top .times #clock{font-size:44px}.top>div:not(.times){order:3;flex-basis:100%}#run{padding:0 16px}#tricks label{flex:1 1 45%}fieldset{align-items:stretch}#tricks span{height:100%}
 #companies li{grid-template-columns:1fr;gap:0;padding:4px 0 9px}#companies button{min-height:36px}#companies small{grid-column:1;margin:4px 0 0}.mail i{flex-basis:6px}#bars{grid-template-columns:1fr;gap:2px}#bars div{margin-bottom:8px}}
